@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRIGER 校舎ページ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue:#1055A0; --blue-light:#E8F0FB; --text:#1a1a2e; --text-sub:#5a6375;
+  --border:#e2e6ed; --bg:#f5f7fa; --white:#fff;
+  --amber:#F5A623; --green:#27AE60; --red:#E74C3C;
+  --header-h:60px; --tab-h:49px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Noto Sans JP',sans-serif;font-size:15px;color:var(--text);background:var(--bg);line-height:1.8;}
+
+header{position:fixed;top:0;left:0;right:0;height:var(--header-h);background:var(--white);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 24px;z-index:100;}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.logo-text{font-family:'Oswald',sans-serif;font-size:20px;font-weight:700;color:var(--blue);letter-spacing:.05em;}
+.back-link{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text-sub);text-decoration:none;padding:6px 12px;border-radius:6px;border:1px solid var(--border);transition:all .15s;}
+.back-link:hover{border-color:var(--blue);color:var(--blue);}
+.back-link svg{width:14px;height:14px;}
+
+.tab-nav{position:fixed;top:var(--header-h);left:0;right:0;background:var(--white);border-bottom:1px solid var(--border);display:flex;overflow-x:auto;z-index:90;padding:0 16px;}
+.tab-nav::-webkit-scrollbar{display:none;}
+.tab-btn{flex-shrink:0;padding:14px 18px;font-size:13px;font-weight:500;color:var(--text-sub);background:none;border:none;cursor:pointer;border-bottom:2px solid transparent;transition:all .15s;white-space:nowrap;}
+.tab-btn:hover{color:var(--blue);}
+.tab-btn.active{color:var(--blue);border-bottom-color:var(--blue);}
+
+main{margin-top:calc(var(--header-h) + var(--tab-h));padding:0 0 80px;}
+.school-panel{display:none;}
+.school-panel.active{display:block;}
+
+.school-hero{background:linear-gradient(135deg,#0a2a5e 0%,#1055A0 60%,#3A7BD5 100%);padding:40px 48px 32px;position:relative;overflow:hidden;}
+.school-hero::before{content:attr(data-school);position:absolute;right:20px;top:50%;transform:translateY(-50%);font-family:'Oswald',sans-serif;font-size:80px;font-weight:700;color:rgba(255,255,255,.07);pointer-events:none;}
+.school-badge-hero{display:inline-block;background:rgba(255,255,255,.2);color:white;font-size:12px;font-weight:700;padding:4px 14px;border-radius:20px;margin-bottom:10px;}
+.school-hero h1{font-size:26px;font-weight:700;color:white;margin-bottom:6px;}
+.school-hero .addr{font-size:13px;color:rgba(255,255,255,.7);display:flex;align-items:center;gap:6px;}
+.school-hero .addr svg{width:14px;height:14px;}
+
+.content{padding:36px 48px;max-width:860px;}
+
+.section{margin-bottom:48px;}
+.section-header{display:flex;align-items:center;gap:10px;margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid var(--blue-light);}
+.section-icon{width:32px;height:32px;border-radius:8px;background:var(--blue-light);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.section-icon svg{width:16px;height:16px;color:var(--blue);}
+.section-title{font-size:17px;font-weight:700;color:var(--text);}
+
+.card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:20px 24px;margin-bottom:12px;}
+.card-blue{background:var(--blue-light);border:1px solid #c5d8f5;border-radius:12px;padding:16px 20px;margin-bottom:12px;display:flex;gap:12px;}
+.card-blue svg{width:18px;height:18px;color:var(--blue);flex-shrink:0;margin-top:3px;}
+.card-blue-body h4{font-size:13px;font-weight:700;color:var(--blue);margin-bottom:4px;}
+.card-blue-body p{font-size:13px;color:#2a4a7a;line-height:1.7;}
+.card-warning{background:#FFF8E6;border:1px solid #f5d87a;border-radius:10px;padding:14px 18px;display:flex;gap:10px;align-items:flex-start;margin-bottom:12px;}
+.card-warning svg{width:16px;height:16px;color:var(--amber);flex-shrink:0;margin-top:3px;}
+.card-warning p{font-size:13px;color:#7a5500;line-height:1.7;}
+.card-red{background:#FEF0F0;border:1px solid #f5c6c6;border-radius:10px;padding:14px 18px;display:flex;gap:10px;align-items:flex-start;margin-bottom:12px;}
+.card-red svg{width:16px;height:16px;color:var(--red);flex-shrink:0;margin-top:3px;}
+.card-red p{font-size:13px;color:#7a1a1a;line-height:1.7;}
+
+.subsection-title{font-size:14px;font-weight:700;color:var(--text);margin:16px 0 8px;padding-left:10px;border-left:3px solid var(--blue);}
+p.body{font-size:14px;color:var(--text-sub);line-height:1.9;margin-bottom:8px;}
+ul.list{list-style:none;padding:0;}
+ul.list li{font-size:14px;color:var(--text-sub);padding:4px 0 4px 18px;position:relative;line-height:1.7;}
+ul.list li::before{content:'•';position:absolute;left:4px;color:var(--blue);font-weight:700;}
+
+/* 料金表 */
+table.fee-table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0;}
+table.fee-table th{background:var(--blue);color:white;padding:9px 12px;text-align:center;font-weight:500;}
+table.fee-table th:first-child{border-radius:8px 0 0 0;}table.fee-table th:last-child{border-radius:0 8px 0 0;}
+table.fee-table td{padding:9px 12px;border-bottom:1px solid var(--border);text-align:center;color:var(--text-sub);}
+table.fee-table td:first-child{text-align:left;color:var(--text);font-weight:500;}
+table.fee-table tr:last-child td{border-bottom:none;}
+table.fee-table tr:nth-child(even) td{background:var(--bg);}
+.table-note{font-size:12px;color:var(--text-sub);margin-top:8px;line-height:1.7;padding-left:12px;border-left:2px solid var(--border);}
+
+/* 施設管理費テーブル（12列） */
+.mgmt-table{width:100%;border-collapse:collapse;font-size:11.5px;margin:8px 0;}
+.mgmt-table th{background:#4a7bc0;color:white;padding:7px 4px;text-align:center;font-weight:500;}
+.mgmt-table td{padding:7px 4px;border-bottom:1px solid var(--border);text-align:center;color:var(--text-sub);font-size:11.5px;}
+.mgmt-table th:first-child{border-radius:6px 0 0 0;}.mgmt-table th:last-child{border-radius:0 6px 0 0;}
+
+/* コースカード */
+.course-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0;}
+.course-card{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:14px 16px;}
+.course-tag{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;margin-bottom:6px;}
+.course-name{font-size:14px;font-weight:700;color:var(--text);margin-bottom:4px;}
+.course-desc{font-size:12px;color:var(--text-sub);line-height:1.6;}
+.tag-start{background:#E8F8EF;color:#1a7a45;}
+.tag-basic{background:var(--blue-light);color:var(--blue);}
+.tag-culture{background:#F3E8FF;color:#7c3aed;}
+.tag-special{background:#FFF3E0;color:#c85a00;}
+.tag-cond{background:#FEF0F0;color:#c0392b;}
+
+/* 避難場所 */
+.evac-box{background:#FFF8E6;border:1px solid #f5d87a;border-radius:12px;padding:18px 20px;}
+.evac-title{font-size:13px;font-weight:700;color:#7a5500;margin-bottom:8px;display:flex;align-items:center;gap:6px;}
+.evac-title svg{width:16px;height:16px;}
+.evac-place{font-size:16px;font-weight:700;color:var(--text);margin-bottom:4px;}
+.evac-addr{font-size:13px;color:var(--text-sub);}
+.evac-note{font-size:12px;color:#7a5500;margin-top:10px;padding-top:10px;border-top:1px solid #f5d87a;}
+
+.divider{border:none;border-top:1px solid var(--border);margin:40px 0;}
+.unique-badge{display:inline-flex;align-items:center;gap:5px;background:#FFF3E0;color:#c85a00;border:1px solid #ffd09a;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;margin-bottom:12px;}
+.unique-badge svg{width:12px;height:12px;}
+
+.common-link-box{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;text-decoration:none;transition:border-color .15s,box-shadow .15s;}
+.common-link-box:hover{border-color:var(--blue);box-shadow:0 4px 16px rgba(16,85,160,.1);}
+.common-link-box .left{display:flex;align-items:center;gap:14px;}
+.common-link-box .icon{width:40px;height:40px;border-radius:10px;background:var(--blue-light);display:flex;align-items:center;justify-content:center;}
+.common-link-box .icon svg{width:20px;height:20px;color:var(--blue);}
+.common-link-box h4{font-size:15px;font-weight:700;color:var(--text);margin-bottom:2px;}
+.common-link-box p{font-size:12px;color:var(--text-sub);}
+.common-link-box .arrow svg{width:18px;height:18px;color:var(--blue);}
+
+@media(max-width:768px){
+  .school-hero{padding:28px 20px 24px;}
+  .content{padding:24px 20px;}
+  .course-grid{grid-template-columns:1fr;}
+  .tab-btn{padding:12px 14px;font-size:12px;}
+  .mgmt-table th,.mgmt-table td{padding:5px 2px;font-size:10px;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="triger_members_guide.html" class="logo">
+    <svg width="32" height="32" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="6" fill="#1055A0"/><path d="M18 6L30 12V24L18 30L6 24V12L18 6Z" stroke="white" stroke-width="2" fill="none"/><path d="M18 6V30M6 12L30 24M30 12L6 24" stroke="white" stroke-width="1.5" opacity="0.5"/></svg>
+    <span class="logo-text">TRIGER</span>
+  </a>
+  <a href="triger_members_guide.html" class="back-link">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+    共通規約に戻る
+  </a>
+</header>
+
+<div class="tab-nav">
+  <button class="tab-btn active" onclick="showSchool('s1st',this)">1st校（前橋）</button>
+  <button class="tab-btn" onclick="showSchool('s2nd',this)">2nd校（前橋天川）</button>
+  <button class="tab-btn" onclick="showSchool('s3rd',this)">3rd校（伊勢崎）</button>
+  <button class="tab-btn" onclick="showSchool('sota',this)">太田校</button>
+  <button class="tab-btn" onclick="showSchool('snumata',this)">沼田校</button>
+  <button class="tab-btn" onclick="showSchool('sootone',this)">大利根校</button>
+</div>
+
+<main>
+
+<!-- ========== 1st校 ========== -->
+<div class="school-panel active" id="s1st">
+  <div class="school-hero" data-school="1ST">
+    <div class="school-badge-hero">1st校</div>
+    <h1>前橋校</h1>
+    <div class="addr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 00-8 8c0 5.4 7 12 8 12s8-6.6 8-12a8 8 0 00-8-8z"/></svg>前橋市六供町3-7-27</div>
+  </div>
+  <div class="content">
+
+    <div class="section">
+      <div class="section-header"><div class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-8 0v2M12 11a4 4 0 100-8 4 4 0 000 8z"/></svg></div><div class="section-title">入会資格</div></div>
+      <p class="body"><strong>5歳以上</strong>の健康な方で、当スタジオの運営・活動方針に賛同し本規約を承諾した方。</p>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div><div class="section-title">コース</div></div>
+      <div class="course-grid">
+        <div class="course-card"><div class="course-tag tag-start">全校共通</div><div class="course-name">STARTコース</div><div class="course-desc">ダンス初めて・未就学児〜小学校低学年</div></div>
+        <div class="course-card"><div class="course-tag tag-basic">全校共通</div><div class="course-name">BASICコース</div><div class="course-desc">STARTからレベルアップ・小学校高学年以上</div></div>
+        <div class="course-card"><div class="course-tag tag-cond">1st校 / 要塾試験</div><div class="course-name">BREAK塾</div><div class="course-desc">BREAKINが本気でうまくなりたい方向け。塾試験に合格した方のみ受講可。</div></div>
+        <div class="course-card"><div class="course-tag tag-cond">1st校 / 推薦・条件あり</div><div class="course-name">ACADEMYコース</div><div class="course-desc">U-9 / U-12 / U-18　選抜制。インストラクター1名以上の推薦が必要。その他受講条件あり。</div></div>
+        <div class="course-card"><div class="course-tag tag-special">1st校 / 条件あり</div><div class="course-name">ステップアップコース</div><div class="course-desc">受講条件あり。詳細はスタジオへお問い合わせください。</div></div>
+        <div class="course-card"><div class="course-tag tag-special">1st校</div><div class="course-name">アクロバット基礎・応用</div><div class="course-desc">BASIC月謝＋4,400円。他、初期費用あり（施設管理費参照）。</div></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 100 7h5a3.5 3.5 0 110 7H6"/></svg></div><div class="section-title">月謝・料金</div></div>
+      <div class="card" style="padding:16px;">
+        <div class="subsection-title" style="margin-top:0">月謝（税込）</div>
+        <table class="fee-table">
+          <thead><tr><th>コース</th><th>週1回</th><th>週2回</th><th>週3回</th><th>週4回</th></tr></thead>
+          <tbody>
+            <tr><td>STARTコース</td><td>7,150円</td><td>10,780円</td><td>—</td><td>—</td></tr>
+            <tr><td>BASICコース</td><td>9,900円</td><td>14,740円</td><td>19,140円</td><td>22,000円</td></tr>
+            <tr><td>START+BASICコース</td><td>—</td><td>13,750円</td><td>—</td><td>—</td></tr>
+            <tr><td>ステップアップコース</td><td colspan="4" style="text-align:center">21,450円（受講条件あり）</td></tr>
+            <tr><td>BREAK塾コース / ネクストコース</td><td colspan="4" style="text-align:center">24,200円</td></tr>
+            <tr><td>BREAK塾マスターコース</td><td colspan="4" style="text-align:center">15,400円</td></tr>
+            <tr><td>アクロバット基礎・応用</td><td colspan="4" style="text-align:center">BASIC月謝＋4,400円</td></tr>
+            <tr><td>兄妹割引</td><td colspan="4" style="text-align:center">（人数−1）×1,100円引</td></tr>
+          </tbody>
+        </table>
+
+        <div class="subsection-title">施設管理費（660円/月）</div>
+        <p class="body" style="font-size:13px;">毎年4月に月会費と合わせて1年分一括決済（hacomono・クレジットカード）。兄妹2人目以降20%OFF。</p>
+        <table class="mgmt-table">
+          <thead><tr><th>4月</th><th>5月</th><th>6月</th><th>7月</th><th>8月</th><th>9月</th><th>10月</th><th>11月</th><th>12月</th><th>1月</th><th>2月</th><th>3月</th></tr></thead>
+          <tbody><tr><td>7,920</td><td>7,260</td><td>6,600</td><td>5,940</td><td>5,280</td><td>4,620</td><td>3,960</td><td>3,300</td><td>2,640</td><td>1,980</td><td>1,320</td><td>660</td></tr></tbody>
+        </table>
+        <div class="table-note">※月会費はhacomonoにて毎月20日（土日祝は翌営業日）に翌月分を決済。<br>※施設管理費・スポーツ安全保険は毎年4月の月会費と一緒に決済されます。<br>※入会金：3,300円　※途中退会時の返金不可</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg></div><div class="section-title">整骨院について（1st校のみ）</div></div>
+      <div class="card-blue">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        <div class="card-blue-body"><h4>トリガー整骨院が併設</h4><p>レッスン中の怪我に即座に対応。治療の際は保護者に連絡し保険証を使用した柔道整復師による治療を行います。治療目的以外での保険証使用は行いません。</p><p style="margin-top:6px">全校会員の二親等（両親・兄弟姉妹・祖父母など）はコンディショニングメニューを<strong>10%割引</strong>でご利用いただけます。</p></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><div class="section-title">駐車場について</div></div>
+      <div class="card-red">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <p><strong>必ず駐車場に停車してからお子様を下ろしてください。</strong><br>店舗前に一時停止して降車させる行為は絶対禁止です。近隣住民および警察からのクレームが発生しています。ご協力をお願いします。</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg></div><div class="section-title">緊急時の避難場所</div></div>
+      <div class="evac-box">
+        <div class="evac-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 00-8 8c0 5.4 7 12 8 12s8-6.6 8-12a8 8 0 00-8-8z"/></svg>避難場所</div>
+        <div class="evac-place">前橋工科大学</div>
+        <div class="evac-addr">前橋市上佐鳥町460-1</div>
+        <div class="evac-note">※建物が安全な場合はスタジオで待機。保護者と直接連絡が取れるまで避難場所またはスタジオで待機します。避難場所への直接連絡はご遠慮ください。</div>
+      </div>
+    </div>
+
+    <hr class="divider">
+    <div class="section">
+      <a href="triger_members_guide.html" class="common-link-box">
+        <div class="left"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg></div><div><h4>TRIGER 共通会員規約</h4><p>全校共通の規約（入会・月会費・休退会・禁止事項など）はこちら</p></div></div>
+        <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 2nd校 ========== -->
+<div class="school-panel" id="s2nd">
+  <div class="school-hero" data-school="2ND">
+    <div class="school-badge-hero">2nd校</div>
+    <h1>前橋天川校</h1>
+    <div class="addr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 00-8 8c0 5.4 7 12 8 12s8-6.6 8-12a8 8 0 00-8-8z"/></svg>前橋市天川原町2-46-22</div>
+  </div>
+  <div class="content">
+
+    <div class="section">
+      <div class="section-header"><div class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-8 0v2M12 11a4 4 0 100-8 4 4 0 000 8z"/></svg></div><div class="section-title">入会資格</div></div>
+      <p class="body"><strong>4歳以上</strong>の健康な方で、当スタジオの運営・活動方針に賛同し本規約を承諾した方。</p>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div><div class="section-title">コース</div></div>
+      <div class="course-grid">
+        <div class="course-card"><div class="course-tag tag-start">全校共通</div><div class="course-name">STARTコース</div><div class="course-desc">ダンス初めて・未就学児〜小学校低学年</div></div>
+        <div class="course-card"><div class="course-tag tag-basic">全校共通</div><div class="course-name">BASICコース</div><div class="course-desc">STARTからレベルアップ・小学校高学年以上</div></div>
+        <div class="course-card"><div class="course-tag tag-culture">2nd校</div><div class="course-name">カルチャーコース</div><div class="course-desc">4回券 8,360円 / 12回券 23,760円<br>有効期限：4回券4ヶ月・12回券6ヶ月</div></div>
+        <div class="course-card"><div class="course-tag tag-cond">2nd校 / 条件あり</div><div class="course-name">スキルアップコース</div><div class="course-desc">受講条件あり。詳細はスタジオへお問い合わせください。</div></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 100 7h5a3.5 3.5 0 110 7H6"/></svg></div><div class="section-title">月謝・料金</div></div>
+      <div class="card" style="padding:16px;">
+        <div class="subsection-title" style="margin-top:0">月謝（税込）</div>
+        <table class="fee-table">
+          <thead><tr><th>コース</th><th>週1回</th><th>週2回</th><th>週3回</th><th>週4回</th></tr></thead>
+          <tbody>
+            <tr><td>STARTコース</td><td>7,150円</td><td>10,780円</td><td>—</td><td>—</td></tr>
+            <tr><td>BASICコース</td><td>9,900円</td><td>14,740円</td><td>19,140円</td><td>22,000円</td></tr>
+            <tr><td>START+BASICコース</td><td>—</td><td>13,750円</td><td>—</td><td>—</td></tr>
+            <tr><td>兄妹割引</td><td colspan="4" style="text-align:center">（人数−1）×1,100円引</td></tr>
+          </tbody>
+        </table>
+        <div class="subsection-title">施設管理費（660円/月）</div>
+        <p class="body" style="font-size:13px;">毎年4月に月会費と合わせて1年分一括決済（hacomono・クレジットカード）。兄妹2人目以降20%OFF。</p>
+        <table class="mgmt-table">
+          <thead><tr><th>4月</th><th>5月</th><th>6月</th><th>7月</th><th>8月</th><th>9月</th><th>10月</th><th>11月</th><th>12月</th><th>1月</th><th>2月</th><th>3月</th></tr></thead>
+          <tbody><tr><td>7,920</td><td>7,260</td><td>6,600</td><td>5,940</td><td>5,280</td><td>4,620</td><td>3,960</td><td>3,300</td><td>2,640</td><td>1,980</td><td>1,320</td><td>660</td></tr></tbody>
+        </table>
+        <div class="table-note">※月会費はhacomonoにて毎月20日（土日祝は翌営業日）に翌月分を決済。<br>※施設管理費・スポーツ安全保険は毎年4月の月会費と一緒に決済されます。<br>※入会金：3,300円　※途中退会時の返金不可</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><div class="section-title">駐車場について</div></div>
+      <div class="card-warning">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <p>指定スペース以外には絶対に駐車しないようにお願いします。近隣住民へのご配慮をお願いします。</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg></div><div class="section-title">緊急時の避難場所</div></div>
+      <div class="evac-box">
+        <div class="evac-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 00-8 8c0 5.4 7 12 8 12s8-6.6 8-12a8 8 0 00-8-8z"/></svg>避難場所</div>
+        <div class="evac-place">前橋工科大学</div>
+        <div class="evac-addr">前橋市上佐鳥町460-1</div>
+        <div class="evac-note">※建物が安全な場合はスタジオで待機。保護者と連絡が取れるまで待機します。</div>
+      </div>
+    </div>
+
+    <hr class="divider">
+    <div class="section">
+      <a href="triger_members_guide.html" class="common-link-box">
+        <div class="left"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg></div><div><h4>TRIGER 共通会員規約</h4><p>全校共通の規約はこちら</p></div></div>
+        <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 3rd校 ========== -->
+<div class="school-panel" id="s3rd">
+  <div class="school-hero" data-school="3RD">
+    <div class="school-badge-hero">3rd校</div>
+    <h1>伊勢崎校</h1>
+    <div class="addr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 00-8 8c0 5.4 7 12 8 12s8-6.6 8-12a8 8 0 00-8-8z"/></svg>伊勢崎市田中島町1401-9</div>
+  </div>
+  <div class="content">
+
+    <div class="section">
+      <div class="section-header"><div class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-8 0v2M12 11a4 4 0 100-8 4 4 0 000 8z"/></svg></div><div class="section-title">入会資格</div></div>
+      <p class="body"><strong>5歳以上</strong>の健康な方で、当スタジオの運営・活動方針に賛同し本規約を承諾した方。</p>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div><div class="section-title">コース</div></div>
+      <div class="course-grid">
+        <div class="course-card"><div class="course-tag tag-start">全校共通</div><div class="course-name">STARTコース</div><div class="course-desc">ダンス初めて・未就学児〜小学校低学年</div></div>
+        <div class="course-card"><div class="course-tag tag-basic">全校共通</div><div class="course-name">BASICコース</div><div class="course-desc">STARTからレベルアップ・小学校高学年以上</div></div>
+        <div class="course-card"><div class="course-tag tag-cond">3rd校 / 条件あり</div><div class="course-name">育成コース</div><div class="course-desc">受講条件あり。詳細はスタジオへお問い合わせください。</div></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 100 7h5a3.5 3.5 0 110 7H6"/></svg></div><div class="section-title">月謝・料金</div></div>
+      <div class="card" style="padding:16px;">
+        <div class="subsection-title" style="margin-top:0">月謝（税込）</div>
+        <table class="fee-table">
+          <thead><tr><th>コース</th><th>週1回</th><th>週2回</th><th>週3回</th><th>週4回</th></tr></thead>
+          <tbody>
+            <tr><td>STARTコース</td><td>7,150円</td><td>10,780円</td><td>—</td><td>—</td></tr>
+            <tr><td>BASICコース</td><td>9,900円</td><td>14,740円</td><td>19,140円</td><td>22,000円</td></tr>
+            <tr><td>育成コース</td><td colspan="4" style="text-align:center">21,450円（受講条件あり）</td></tr>
+            <tr><td>兄妹割引</td><td colspan="4" style="text-align:center">（人数−1）×1,100円引</td></tr>
+          </tbody>
+        </table>
+        <div class="subsection-title">施設管理費（660円/月）</div>
+        <p class="body" style="font-size:13px;">毎年4月に月会費と合わせて1年分一括決済（hacomono・クレジットカード）。兄妹2人目以降20%OFF。</p>
+        <table class="mgmt-table">
+          <thead><tr><th>4月</th><th>5月</th><th>6月</th><th>7月</th><th>8月</th><th>9月</th><th>10月</th><th>11月</th><th>12月</th><th>1月</th><th>2月</th><th>3月</th></tr></thead>
+          <tbody><tr><td>7,920</td><td>7,260</td><td>6,600</td><td>5,940</td><td>5,280</td><td>4,620</td><td>3,960</td><td>3,300</td><td>2,640</td><td>1,980</td><td>1,320</td><td>660</td></tr></tbody>
+        </table>
+        <div class="table-note">※月会費はhacomonoにて毎月20日（土日祝は翌営業日）に翌月分を決済。<br>※施設管理費・スポーツ安全保険は毎年4月の月会費と一緒に決済されます。<br>※入会金：3,300円　※途中退会時の返金不可</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><div class="section-title">駐車場について</div></div>
+      <div class="card-red">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <p><strong>店舗前の駐車場のみ</strong>ご利用ください。路上駐車は近隣住民からのクレームが発生しています。絶対にお止めください。</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg></div><div class="section-title">緊急時の避難場所</div></div>
+      <div class="evac-box">
+        <div class="evac-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 00-8 8c0 5.4 7 12 8 12s8-6.6 8-12a8 8 0 00-8-8z"/></svg>避難場所</div>
+        <div class="evac-place">大海道公園</div>
+        <div class="evac-addr">伊勢崎市田中島町1402-12</div>
+        <div class="evac-note">※建物が安全な場合はスタジオで待機。保護者と連絡が取れるまで待機します。</div>
+      </div>
+    </div>
+
+    <hr class="divider">
+    <div class="section">
+      <a href="triger_members_guide.html" class="common-link-box">
+        <div class="left"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg></div><div><h4>TRIGER 共通会員規約</h4><p>全校共通の規約はこちら</p></div></div>
+        <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 太田校 ========== -->
+<div class="school-panel" id="sota">
+  <div class="school-hero" data-school="OTA">
+    <div class="school-badge-hero">太田校</div>
+    <h1>太田校</h1>
+    <div class="addr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 00-8 8c0 5.4 7 12 8 12s8-6.6 8-12a8 8 0 00-8-8z"/></svg>太田市飯田町1055-2　共立ビル3F</div>
+  </div>
+  <div class="content">
+
+    <div class="section">
+      <div class="section-header"><div class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-8 0v2M12 11a4 4 0 100-8 4 4 0 000 8z"/></svg></div><div class="section-title">入会資格</div></div>
+      <p class="body"><strong>5歳以上</strong>の健康な方で、当スタジオの運営・活動方針に賛同し本規約を承諾した方。</p>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div><div class="section-title">コース</div></div>
+      <div class="course-grid">
+        <div class="course-card"><div class="course-tag tag-start">全校共通</div><div class="course-name">STARTコース</div><div class="course-desc">ダンス初めて・未就学児〜小学校低学年</div></div>
+        <div class="course-card"><div class="course-tag tag-basic">全校共通</div><div class="course-name">BASICコース</div><div class="course-desc">STARTからレベルアップ・小学校高学年以上</div></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 100 7h5a3.5 3.5 0 110 7H6"/></svg></div><div class="section-title">月謝・料金</div></div>
+      <div class="card" style="padding:16px;">
+        <div class="subsection-title" style="margin-top:0">月謝（税込）</div>
+        <table class="fee-table">
+          <thead><tr><th>コース</th><th>週1回</th><th>週2回</th><th>週3回</th><th>週4回</th></tr></thead>
+          <tbody>
+            <tr><td>STARTコース</td><td>7,150円</td><td>10,780円</td><td>—</td><td>—</td></tr>
+            <tr><td>BASICコース</td><td>9,900円</td><td>14,740円</td><td>19,140円</td><td>22,000円</td></tr>
+            <tr><td>兄妹割引</td><td colspan="4" style="text-align:center">（人数−1）×1,100円引</td></tr>
+          </tbody>
+        </table>
+        <div class="subsection-title">施設管理費（440円/月）</div>
+        <p class="body" style="font-size:13px;">毎年4月に月会費と合わせて1年分一括決済（hacomono・クレジットカード）。兄妹2人目以降20%OFF。</p>
+        <table class="mgmt-table">
+          <thead><tr><th>4月</th><th>5月</th><th>6月</th><th>7月</th><th>8月</th><th>9月</th><th>10月</th><th>11月</th><th>12月</th><th>1月</th><th>2月</th><th>3月</th></tr></thead>
+          <tbody><tr><td>5,280</td><td>4,840</td><td>4,400</td><td>3,960</td><td>3,520</td><td>3,080</td><td>2,640</td><td>2,200</td><td>1,760</td><td>1,320</td><td>880</td><td>440</td></tr></tbody>
+        </table>
+        <div class="table-note">※月会費はhacomonoにて毎月20日（土日祝は翌営業日）に翌月分を決済。<br>※施設管理費・スポーツ安全保険は毎年4月の月会費と一緒に決済されます。<br>※入会金：3,300円　※途中退会時の返金不可</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><div class="section-title">駐車場について</div></div>
+      <div class="card-warning">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <p>指定スペース以外には駐車しないようにお願いします。近隣住民へのご配慮をお願いします。</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg></div><div class="section-title">緊急時の避難場所</div></div>
+      <div class="evac-box">
+        <div class="evac-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 00-8 8c0 5.4 7 12 8 12s8-6.6 8-12a8 8 0 00-8-8z"/></svg>避難場所</div>
+        <div class="evac-place">太田市中央小学校</div>
+        <div class="evac-addr">太田市飯田町1166</div>
+        <div class="evac-note">※建物が安全な場合はスタジオで待機。保護者と連絡が取れるまで待機します。</div>
+      </div>
+    </div>
+
+    <hr class="divider">
+    <div class="section">
+      <a href="triger_members_guide.html" class="common-link-box">
+        <div class="left"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg></div><div><h4>TRIGER 共通会員規約</h4><p>全校共通の規約はこちら</p></div></div>
+        <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 沼田校 ========== -->
+<div class="school-panel" id="snumata">
+  <div class="school-hero" data-school="NUMATA">
+    <div class="school-badge-hero">沼田校</div>
+    <h1>沼田校</h1>
+    <div class="addr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 00-8 8c0 5.4 7 12 8 12s8-6.6 8-12a8 8 0 00-8-8z"/></svg>沼田市上原町1756-4</div>
+  </div>
+  <div class="content">
+
+    <div class="section">
+      <div class="section-header"><div class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-8 0v2M12 11a4 4 0 100-8 4 4 0 000 8z"/></svg></div><div class="section-title">入会資格</div></div>
+      <p class="body"><strong>5歳以上</strong>の健康な方で、当スタジオの運営・活動方針に賛同し本規約を承諾した方。</p>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div><div class="section-title">コース</div></div>
+      <div class="course-grid">
+        <div class="course-card"><div class="course-tag tag-start">全校共通</div><div class="course-name">STARTコース</div><div class="course-desc">ダンス初めて・未就学児〜小学校低学年</div></div>
+        <div class="course-card"><div class="course-tag tag-basic">全校共通</div><div class="course-name">BASICコース</div><div class="course-desc">STARTからレベルアップ・小学校高学年以上</div></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 100 7h5a3.5 3.5 0 110 7H6"/></svg></div><div class="section-title">月謝・料金</div></div>
+      <div class="card" style="padding:16px;">
+        <div class="subsection-title" style="margin-top:0">月謝（税込）</div>
+        <table class="fee-table">
+          <thead><tr><th>コース</th><th>週1回</th><th>週2回</th><th>週3回</th><th>週4回</th></tr></thead>
+          <tbody>
+            <tr><td>STARTコース</td><td>7,150円</td><td>10,780円</td><td>—</td><td>—</td></tr>
+            <tr><td>BASICコース</td><td>9,900円</td><td>14,740円</td><td>19,140円</td><td>22,000円</td></tr>
+            <tr><td>兄妹割引</td><td colspan="4" style="text-align:center">（人数−1）×1,100円引</td></tr>
+          </tbody>
+        </table>
+        <div class="subsection-title">施設利用費（550円/月）</div>
+        <p class="body" style="font-size:13px;">毎年4月に月会費と合わせて1年分一括決済（hacomono・クレジットカード）。兄妹2人目以降20%OFF。</p>
+        <table class="mgmt-table">
+          <thead><tr><th>4月</th><th>5月</th><th>6月</th><th>7月</th><th>8月</th><th>9月</th><th>10月</th><th>11月</th><th>12月</th><th>1月</th><th>2月</th><th>3月</th></tr></thead>
+          <tbody><tr><td>6,600</td><td>6,050</td><td>5,500</td><td>4,950</td><td>4,400</td><td>3,850</td><td>3,300</td><td>2,750</td><td>2,200</td><td>1,650</td><td>1,100</td><td>550</td></tr></tbody>
+        </table>
+        <div class="table-note">※月会費はhacomonoにて毎月20日（土日祝は翌営業日）に翌月分を決済。<br>※施設管理費・スポーツ安全保険は毎年4月の月会費と一緒に決済されます。<br>※入会金：3,300円　※途中退会時の返金不可</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><div class="section-title">駐車場について</div></div>
+      <div class="card-warning">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <p>指定スペース以外には駐車しないようにお願いします。近隣住民へのご配慮をお願いします。</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg></div><div class="section-title">緊急時の避難場所</div></div>
+      <div class="evac-box">
+        <div class="evac-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 00-8 8c0 5.4 7 12 8 12s8-6.6 8-12a8 8 0 00-8-8z"/></svg>避難場所</div>
+        <div class="evac-place">利根沼田文化会館</div>
+        <div class="evac-note">※建物が安全な場合はスタジオで待機。保護者と連絡が取れるまで待機します。</div>
+      </div>
+    </div>
+
+    <hr class="divider">
+    <div class="section">
+      <a href="triger_members_guide.html" class="common-link-box">
+        <div class="left"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg></div><div><h4>TRIGER 共通会員規約</h4><p>全校共通の規約はこちら</p></div></div>
+        <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 大利根校 ========== -->
+<div class="school-panel" id="sootone">
+  <div class="school-hero" data-school="OTONE">
+    <div class="school-badge-hero">大利根校</div>
+    <h1>大利根校</h1>
+    <div class="addr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 00-8 8c0 5.4 7 12 8 12s8-6.6 8-12a8 8 0 00-8-8z"/></svg>大利根育英幼稚園内</div>
+  </div>
+  <div class="content">
+
+    <div class="section">
+      <div class="section-header"><div class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-8 0v2M12 11a4 4 0 100-8 4 4 0 000 8z"/></svg></div><div class="section-title">入会資格</div></div>
+      <p class="body"><strong>3歳以上</strong>の健康な方で、当サークルの運営・活動方針に賛同し本規約を承諾した方。</p>
+      <div class="card-blue" style="margin-top:12px;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <div class="card-blue-body"><h4>DANCE CIRCLE TRIGERについて</h4><p>大利根校はDANCE STUDIO TRIGERが母体の出張サークルです。基本方針はDANCE STUDIO TRIGERに則ります。</p></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div><div class="section-title">コース</div></div>
+      <div class="course-grid">
+        <div class="course-card"><div class="course-tag tag-start">大利根校</div><div class="course-name">週1回</div><div class="course-desc">月謝：7,700円</div></div>
+        <div class="course-card"><div class="course-tag tag-basic">大利根校</div><div class="course-name">週2回</div><div class="course-desc">月謝：11,330円<br>1st・2nd校との掛け持ち可</div></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 100 7h5a3.5 3.5 0 110 7H6"/></svg></div><div class="section-title">月謝・料金</div></div>
+      <div class="card" style="padding:16px;">
+        <div class="subsection-title" style="margin-top:0">月謝（税込）</div>
+        <table class="fee-table">
+          <thead><tr><th>コース</th><th>週1回</th><th>週2回</th></tr></thead>
+          <tbody>
+            <tr><td>月謝</td><td>7,700円</td><td>11,330円</td></tr>
+            <tr><td>兄妹割引</td><td colspan="2" style="text-align:center">（人数−1）×1,100円引</td></tr>
+          </tbody>
+        </table>
+
+        <div class="subsection-title">施設管理費・冷暖房費</div>
+        <div class="card-blue" style="margin:8px 0 10px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <div class="card-blue-body">
+            <h4>大利根校独自の費用体系</h4>
+            <p>施設管理費として600円/月を月謝と合算して毎月徴収します。<br>さらに夏季・冬季の冷暖房費として各シーズン600円×4ヶ月＝2,400円を下記のタイミングで徴収します。</p>
+          </div>
+        </div>
+        <table class="fee-table">
+          <thead><tr><th>シーズン</th><th>対象期間</th><th>決済タイミング</th><th>金額</th></tr></thead>
+          <tbody>
+            <tr><td>夏季冷暖房費</td><td>6月〜9月（4ヶ月）</td><td>5月末振替日</td><td>2,400円</td></tr>
+            <tr><td>冬季冷暖房費</td><td>11月〜2月（4ヶ月）</td><td>10月末振替日</td><td>2,400円</td></tr>
+          </tbody>
+        </table>
+        <div class="table-note">※月会費はhacomonoにて毎月20日（土日祝は翌営業日）に翌月分を決済。<br>※スポーツ安全保険は毎年4月の月会費と一緒に決済されます。<br>※入会金：無料　※途中退会時の冷暖房費返金不可</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg></div><div class="section-title">緊急時の避難場所</div></div>
+      <div class="evac-box">
+        <div class="evac-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 00-8 8c0 5.4 7 12 8 12s8-6.6 8-12a8 8 0 00-8-8z"/></svg>避難について</div>
+        <div class="evac-place">園の方針に従います</div>
+        <div class="evac-note">※大利根育英幼稚園内での活動のため、災害時は園の避難方針に従います。詳細は園にご確認ください。</div>
+      </div>
+    </div>
+
+    <hr class="divider">
+    <div class="section">
+      <a href="triger_members_guide.html" class="common-link-box">
+        <div class="left"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg></div><div><h4>TRIGER 共通会員規約</h4><p>全校共通の規約はこちら</p></div></div>
+        <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      </a>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<script>
+function showSchool(id, btn) {
+  document.querySelectorAll('.school-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>

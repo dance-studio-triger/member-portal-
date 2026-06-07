@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRIGER 会員ガイド</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue: #1055A0;
+  --blue-light: #E8F0FB;
+  --blue-mid: #3A7BD5;
+  --text: #1a1a2e;
+  --text-sub: #5a6375;
+  --border: #e2e6ed;
+  --bg: #f5f7fa;
+  --white: #ffffff;
+  --amber: #F5A623;
+  --green: #27AE60;
+  --sidebar-w: 240px;
+  --header-h: 60px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Noto Sans JP', sans-serif; font-size: 15px; color: var(--text); background: var(--bg); line-height: 1.8; }
+
+header {
+  position: fixed; top: 0; left: 0; right: 0; height: var(--header-h);
+  background: var(--white); border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 24px; z-index: 100;
+}
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.logo-text { font-family: 'Oswald', sans-serif; font-size: 20px; font-weight: 700; color: var(--blue); letter-spacing: 0.05em; }
+nav { display: flex; gap: 4px; }
+nav a { display: flex; align-items: center; gap: 5px; font-size: 13px; color: var(--text-sub); text-decoration: none; padding: 6px 12px; border-radius: 6px; transition: background 0.15s, color 0.15s; }
+nav a:hover { background: var(--blue-light); color: var(--blue); }
+nav a svg { width: 15px; height: 15px; }
+
+.layout { display: flex; margin-top: var(--header-h); min-height: calc(100vh - var(--header-h)); }
+
+aside {
+  width: var(--sidebar-w); flex-shrink: 0; background: var(--white);
+  border-right: 1px solid var(--border); position: fixed;
+  top: var(--header-h); bottom: 0; left: 0; overflow-y: auto; padding: 20px 0 40px;
+}
+.sidebar-top { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--blue); padding: 10px 12px; margin: 0 12px 12px; background: var(--blue-light); border-radius: 8px; }
+.sidebar-top svg { width: 16px; height: 16px; }
+.sidebar-label { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; color: var(--text-sub); padding: 8px 8px 4px; display: block; }
+.nav-link { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--text-sub); text-decoration: none; padding: 7px 8px; border-radius: 6px; transition: background 0.12s, color 0.12s; line-height: 1.4; }
+.nav-link:hover, .nav-link.active { background: var(--blue-light); color: var(--blue); }
+.nav-link svg { width: 14px; height: 14px; flex-shrink: 0; opacity: 0.6; }
+.sidebar-section { padding: 0 12px; margin-bottom: 8px; }
+.sidebar-divider { border: none; border-top: 1px solid var(--border); margin: 12px 12px; }
+.sidebar-info { padding: 12px; margin: 0 12px; background: var(--bg); border-radius: 8px; font-size: 12px; color: var(--text-sub); line-height: 1.6; }
+.sidebar-info strong { display: block; color: var(--text); font-weight: 700; margin-bottom: 2px; }
+.contact-btn { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 12px; padding: 9px; background: var(--white); border: 1px solid var(--border); border-radius: 8px; font-size: 12px; color: var(--text-sub); text-decoration: none; transition: border-color 0.15s, color 0.15s; }
+.contact-btn:hover { border-color: var(--blue); color: var(--blue); }
+.contact-btn svg { width: 14px; height: 14px; }
+
+main { margin-left: var(--sidebar-w); flex: 1; padding: 0 0 80px; }
+
+.hero { background: linear-gradient(135deg, #0a2a5e 0%, #1055A0 50%, #3A7BD5 100%); padding: 60px 48px; position: relative; overflow: hidden; }
+.hero::before { content: 'TRIGER'; position: absolute; right: -10px; top: 50%; transform: translateY(-50%) rotate(-8deg); font-family: 'Oswald', sans-serif; font-size: 120px; font-weight: 700; color: rgba(255,255,255,0.06); letter-spacing: 0.1em; pointer-events: none; }
+.hero h1 { font-size: 32px; font-weight: 700; color: #fff; line-height: 1.4; margin-bottom: 12px; }
+.hero p { font-size: 14px; color: rgba(255,255,255,0.75); max-width: 500px; line-height: 1.8; }
+
+.content { padding: 40px 48px; max-width: 860px; }
+.update-bar { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-sub); margin-bottom: 32px; }
+.update-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+
+.section { margin-bottom: 56px; scroll-margin-top: calc(var(--header-h) + 24px); }
+.section-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 2px solid var(--blue-light); }
+.section-num { font-family: 'Oswald', sans-serif; font-size: 28px; font-weight: 700; color: var(--blue); line-height: 1; }
+.section-title { font-size: 20px; font-weight: 700; color: var(--text); }
+
+.card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 20px 24px; margin-bottom: 16px; }
+.card-blue { background: var(--blue-light); border: 1px solid #c5d8f5; border-radius: 12px; padding: 16px 20px; margin-bottom: 16px; display: flex; gap: 12px; }
+.card-blue svg { width: 20px; height: 20px; color: var(--blue); flex-shrink: 0; margin-top: 2px; }
+.card-blue-content h4 { font-size: 14px; font-weight: 700; color: var(--blue); margin-bottom: 4px; }
+.card-blue-content p { font-size: 13px; color: #2a4a7a; line-height: 1.7; }
+.card-warning { background: #FFF8E6; border: 1px solid #f5d87a; border-radius: 10px; padding: 14px 18px; display: flex; gap: 10px; align-items: flex-start; margin-top: 12px; }
+.card-warning svg { width: 18px; height: 18px; color: var(--amber); flex-shrink: 0; margin-top: 2px; }
+.card-warning p { font-size: 13px; color: #7a5500; line-height: 1.7; }
+
+.subsection-title { font-size: 15px; font-weight: 700; color: var(--text); margin: 20px 0 8px; padding-left: 10px; border-left: 3px solid var(--blue); }
+p.body { font-size: 14px; color: var(--text-sub); line-height: 1.9; margin-bottom: 10px; }
+ul.list { list-style: none; padding: 0; }
+ul.list li { font-size: 14px; color: var(--text-sub); padding: 5px 0 5px 18px; position: relative; line-height: 1.7; }
+ul.list li::before { content: '•'; position: absolute; left: 4px; color: var(--blue); font-weight: 700; }
+
+.school-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+.school-card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 16px; text-decoration: none; transition: border-color 0.15s, box-shadow 0.15s; display: block; }
+.school-card:hover { border-color: var(--blue); box-shadow: 0 4px 16px rgba(16,85,160,0.1); }
+.school-badge { display: inline-block; background: var(--blue-light); color: var(--blue); font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px; margin-bottom: 8px; }
+.school-name { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.school-addr { font-size: 11px; color: var(--text-sub); line-height: 1.6; margin-bottom: 10px; }
+.school-link { font-size: 12px; color: var(--blue); display: flex; align-items: center; gap: 4px; }
+.school-link svg { width: 12px; height: 12px; }
+
+table.fee-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 12px 0; }
+table.fee-table th { background: var(--blue); color: white; padding: 10px 12px; text-align: center; font-weight: 500; }
+table.fee-table th:first-child { border-radius: 8px 0 0 0; } table.fee-table th:last-child { border-radius: 0 8px 0 0; }
+table.fee-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: center; color: var(--text-sub); }
+table.fee-table td:first-child { text-align: left; color: var(--text); font-weight: 500; }
+table.fee-table tr:last-child td { border-bottom: none; }
+table.fee-table tr:nth-child(even) td { background: var(--bg); }
+.table-note { font-size: 12px; color: var(--text-sub); margin-top: 8px; line-height: 1.7; padding-left: 12px; border-left: 2px solid var(--border); }
+
+.icon-row { display: flex; gap: 16px; flex-wrap: wrap; margin: 16px 0; }
+.icon-item { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; color: var(--text-sub); text-align: center; width: 72px; }
+.icon-circle { width: 48px; height: 48px; border-radius: 50%; background: var(--blue-light); display: flex; align-items: center; justify-content: center; }
+.icon-circle svg { width: 22px; height: 22px; color: var(--blue); }
+
+.step-row { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 12px; }
+.step-num { width: 28px; height: 28px; border-radius: 50%; background: var(--blue); color: white; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+.step-content { flex: 1; }
+.step-content strong { font-size: 14px; font-weight: 700; color: var(--text); display: block; margin-bottom: 2px; }
+.step-content p { font-size: 13px; color: var(--text-sub); line-height: 1.7; }
+
+.tag-grid { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.tag { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; background: #FEF0F0; color: #c0392b; border: 1px solid #f5c6c6; padding: 5px 12px; border-radius: 20px; }
+.tag svg { width: 13px; height: 13px; }
+
+@media (max-width: 768px) {
+  aside { display: none; }
+  main { margin-left: 0; }
+  .content { padding: 24px 20px; }
+  .hero { padding: 40px 20px; }
+  .hero h1 { font-size: 22px; }
+  .school-grid { grid-template-columns: 1fr 1fr; }
+  nav a span { display: none; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="#" class="logo">
+    <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="6" fill="#1055A0"/><path d="M18 6L30 12V24L18 30L6 24V12L18 6Z" stroke="white" stroke-width="2" fill="none"/><path d="M18 6V30M6 12L30 24M30 12L6 24" stroke="white" stroke-width="1.5" opacity="0.5"/></svg>
+    <span class="logo-text">TRIGER</span>
+  </a>
+  <nav>
+    <a href="#intro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg><span>はじめに</span></a>
+    <a href="#s1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg><span>規約一覧</span></a>
+    <a href="triger_school_pages.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 00-8 8c0 5.4 7 12 8 12s8-6.6 8-12a8 8 0 00-8-8z"/></svg><span>校舎情報</span></a>
+  </nav>
+</header>
+
+<div class="layout">
+<aside>
+  <div class="sidebar-top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+    TRIGER 会員規約
+  </div>
+  <div class="sidebar-section">
+    <a href="#intro" class="nav-link active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>はじめに</a>
+    <a href="#schools" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 00-8 8c0 5.4 7 12 8 12s8-6.6 8-12a8 8 0 00-8-8z"/></svg>校舎を選ぶ</a>
+  </div>
+  <hr class="sidebar-divider">
+  <div class="sidebar-section">
+    <span class="sidebar-label">共通規約</span>
+    <a href="#s1" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-8 0v2M12 11a4 4 0 100-8 4 4 0 000 8z"/></svg>1. 入会について</a>
+    <a href="#s2" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>2. 教育方針・指導方針</a>
+    <a href="#s3" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>3. 保護者との連携</a>
+    <a href="#s4" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>4. レッスンについて</a>
+    <a href="#s5" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 100 7h5a3.5 3.5 0 110 7H6"/></svg>5. 月会費・諸費用</a>
+    <a href="#s6" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>6. 休会・退会</a>
+    <a href="#s7" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>7. 発表会・イベント</a>
+    <a href="#s8" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>8. 著作権・肖像権・SNS</a>
+    <a href="#s9" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>9. 怪我・災害・送迎・保険</a>
+    <a href="#s10" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>10. 見学・体験レッスン</a>
+    <a href="#s11" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>11. 禁止事項・利用停止</a>
+    <a href="#s12" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>12. その他・ご意見・改定</a>
+  </div>
+  <hr class="sidebar-divider">
+  <div class="sidebar-section">
+    <div class="sidebar-info">
+      <strong>📅 更新履歴</strong>
+      2026年6月7日 更新<br><strong style="display:inline">Ver. 3.0</strong>
+    </div>
+    <a href="#" class="contact-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>お問い合わせフォーム</a>
+  </div>
+</aside>
+
+<main>
+  <div class="hero">
+    <h1>心が躍れば、世界が変わる。</h1>
+    <p>ダンスを通じて、子どもたちの未来をつくる。<br>安心して挑戦できる環境を守るための約束ごとです。</p>
+  </div>
+
+  <div class="content">
+    <div class="update-bar">
+      <div class="update-dot"></div>
+      最終更新：2026年6月7日　／　Ver. 3.0　2025.4.1 施行
+    </div>
+
+    <!-- はじめに -->
+    <div class="section" id="intro">
+      <div class="section-header"><div class="section-title">はじめに</div></div>
+      <div class="card-blue">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        <div class="card-blue-content">
+          <h4>TRIGERの想い</h4>
+          <p>DANCE STUDIO TRIGER（以下「当スタジオ」）の会員規約です。子どもたち・保護者・講師すべての皆さまが、安心してダンスを楽しみ、共に成長できる環境をつくるための大切な約束ごとです。ご入会前に必ずご確認いただき、ご理解・ご同意のうえご利用ください。</p>
+        </div>
+      </div>
+      <div class="card-warning">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <p>当スタジオは必要に応じて本規約を変更できるものとします。<strong>重要な変更は事前にNotion・LINEにてお知らせします。</strong>変更後の規約は告知した時点から効力を有します。</p>
+      </div>
+    </div>
+
+    <!-- 校舎選択 -->
+    <div class="section" id="schools">
+      <div class="section-header"><div class="section-title">あなたの校舎を選んでください</div></div>
+      <p class="body">校舎ごとに料金・避難場所・駐車場ルールなどが異なります。所属校のページをご確認ください。</p>
+      <div class="school-grid">
+        <a href="triger_school_pages.html" class="school-card">
+          <div class="school-badge">1st校</div><div class="school-name">前橋校</div>
+          <div class="school-addr">前橋市六供町3-7-27</div>
+          <div class="school-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>詳細を見る</div>
+        </a>
+        <a href="triger_school_pages.html" class="school-card">
+          <div class="school-badge">2nd校</div><div class="school-name">前橋天川校</div>
+          <div class="school-addr">前橋市天川原町2-46-22</div>
+          <div class="school-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>詳細を見る</div>
+        </a>
+        <a href="triger_school_pages.html" class="school-card">
+          <div class="school-badge">3rd校</div><div class="school-name">伊勢崎校</div>
+          <div class="school-addr">伊勢崎市田中島町1401-9</div>
+          <div class="school-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>詳細を見る</div>
+        </a>
+        <a href="triger_school_pages.html" class="school-card">
+          <div class="school-badge">太田校</div><div class="school-name">太田校</div>
+          <div class="school-addr">太田市飯田町1055-2 共立ビル3F</div>
+          <div class="school-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>詳細を見る</div>
+        </a>
+        <a href="triger_school_pages.html" class="school-card">
+          <div class="school-badge">沼田校</div><div class="school-name">沼田校</div>
+          <div class="school-addr">沼田市上原町1756-4</div>
+          <div class="school-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>詳細を見る</div>
+        </a>
+        <a href="triger_school_pages.html" class="school-card">
+          <div class="school-badge">大利根校</div><div class="school-name">大利根校</div>
+          <div class="school-addr">大利根育英幼稚園内</div>
+          <div class="school-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>詳細を見る</div>
+        </a>
+      </div>
+    </div>
+
+    <!-- 1. 入会について -->
+    <div class="section" id="s1">
+      <div class="section-header"><div class="section-num">1</div><div class="section-title">入会について</div></div>
+      <div class="card-blue">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <div class="card-blue-content">
+          <h4>TRIGERの考え方</h4>
+          <p>一人ひとりが安心してダンスに向き合える環境をつくるため、入会にあたっては理念への共感を大切にしています。</p>
+        </div>
+      </div>
+      <div class="subsection-title">入会資格</div>
+      <p class="body">当スタジオの理念および本規約に同意いただいた方が入会できます。未成年者については保護者の同意が必要です。入会年齢は校舎によって異なります。詳しくは各校舎のページをご確認ください。</p>
+      <div class="subsection-title">入会をお断りする場合</div>
+      <ul class="list">
+        <li>虚偽の申告があった場合</li>
+        <li>他の会員や講師に迷惑をかけた履歴がある場合</li>
+        <li>反社会的勢力と関わりがあると判断された場合</li>
+        <li>安全な運営が困難であると判断された場合</li>
+      </ul>
+      <div class="card-warning">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <p>すでに入会後であっても、上記の事由が判明した場合は利用停止または退会をお願いする場合があります。</p>
+      </div>
+    </div>
+
+    <!-- 2. 教育方針 -->
+    <div class="section" id="s2">
+      <div class="section-header"><div class="section-num">2</div><div class="section-title">教育方針・指導方針</div></div>
+      <div class="card-blue">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        <div class="card-blue-content">
+          <h4>TRIGERの考え方</h4>
+          <p>ダンスの技術だけでなく、人としての成長を何より大切にしています。「文舞両道」を掲げ、学業や家庭生活との両立を応援します。</p>
+        </div>
+      </div>
+      <div class="icon-row">
+        <div class="icon-item"><div class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>挑戦する力</div>
+        <div class="icon-item"><div class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>時間を守る</div>
+        <div class="icon-item"><div class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div>感謝の心</div>
+        <div class="icon-item"><div class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/></svg></div>礼儀・挨拶</div>
+        <div class="icon-item"><div class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>仲間への配慮</div>
+      </div>
+      <div class="subsection-title">4つの指導方針</div>
+      <div class="card" style="padding:16px 20px;">
+        <div class="step-row">
+          <div class="step-num">①</div>
+          <div class="step-content">
+            <strong>人間育成</strong>
+            <p>礼儀・マナー・挨拶を基本とし、「やるべきこと（学業・家のこと・約束）をやってから、やりたいこと（ダンス・遊び）をやる」という考え方を大切にしています。困難に立ち向かう強い心と仲間とのコミュニケーション能力を育てます。</p>
+          </div>
+        </div>
+        <div class="step-row">
+          <div class="step-num">②</div>
+          <div class="step-content">
+            <strong>文舞両道</strong>
+            <p>学生の本分は学業です。ダンスレッスンと並行して学習面もサポートします。</p>
+          </div>
+        </div>
+        <div class="step-row">
+          <div class="step-num">③</div>
+          <div class="step-content">
+            <strong>健康増進</strong>
+            <p>整骨院監修のダンスレッスンで医学的なアプローチも取り入れ、心身の健康を支えます。</p>
+          </div>
+        </div>
+        <div class="step-row" style="margin-bottom:0">
+          <div class="step-num">④</div>
+          <div class="step-content">
+            <strong>文化貢献</strong>
+            <p>HIPHOPの文化を愛し、トップレベルのダンサー育成とダンス文化の普及に貢献します。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. 保護者との連携 -->
+    <div class="section" id="s3">
+      <div class="section-header"><div class="section-num">3</div><div class="section-title">保護者とのパートナーシップ</div></div>
+      <p class="body">子どもたちの成長には、本人・保護者・指導者の三者の協力が不可欠です。当スタジオは保護者の皆様との信頼関係を大切にしています。ご家庭とスタジオで目指す方向性を共有し、共に子どもたちを支えていきましょう。</p>
+      <div class="card-blue">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <div class="card-blue-content">
+          <h4>保護者の皆様へ</h4>
+          <p>上達のスピードは十人十色です。指導者と保護者の境界線を大切にし、子どもたちが安心して挑戦できる環境を一緒につくっていただけると幸いです。レッスン中の保護者の立ち入りは原則お断りしています（体験・発表会時を除く）。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. レッスンについて -->
+    <div class="section" id="s4">
+      <div class="section-header"><div class="section-num">4</div><div class="section-title">レッスンについて</div></div>
+      <ul class="list">
+        <li>年間45週を基本とします。</li>
+        <li>1月の年始・5月のGW・8月のお盆は月3回のレッスンとし、振替レッスンは行いません。</li>
+        <li>5週目は基本的に休みです（祝日振替日として使用する場合があります）。</li>
+        <li>講師は安全管理および教育上必要な範囲で指導を行います。</li>
+        <li>安全確保のため受講クラス変更を提案する場合があります。</li>
+      </ul>
+      <div class="subsection-title">コース紹介</div>
+      <div class="card" style="padding:16px 20px;">
+        <div class="step-row">
+          <div class="step-num" style="background:#27AE60">S</div>
+          <div class="step-content"><strong>STARTコース</strong><p>ダンスが初めての方・未就学児〜小学校低学年向け。ここからチャレンジ！</p></div>
+        </div>
+        <div class="step-row">
+          <div class="step-num" style="background:#1055A0">B</div>
+          <div class="step-content"><strong>BASICコース</strong><p>STARTコースからレベルアップ。小学校高学年以上はこのコース。</p></div>
+        </div>
+        <div class="step-row" style="margin-bottom:0">
+          <div class="step-num" style="background:#9B59B6">C</div>
+          <div class="step-content"><strong>カルチャーコース</strong><p>体を動かし、心身ともにスッキリしたい方向け。回数券制（一部校舎のみ）。</p></div>
+        </div>
+      </div>
+      <div class="card-blue" style="margin-top:12px;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <div class="card-blue-content">
+          <h4>レベルアップコース</h4>
+          <p>各校舎ではSTART・BASICの他に、レベルアップを目指す方向けの独自コースをご用意しています。詳しくは各校舎のページをご確認ください。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. 月会費 -->
+    <div class="section" id="s5">
+      <div class="section-header"><div class="section-num">5</div><div class="section-title">月会費・諸費用について</div></div>
+      <p class="body">詳細な料金・施設管理費は<strong>各校舎のページ</strong>をご確認ください。以下は全校共通の料金体系です。</p>
+      <div class="subsection-title">全校共通 月謝（税込）</div>
+      <div class="card" style="padding:16px;">
+        <table class="fee-table">
+          <thead><tr><th>コース</th><th>週1回</th><th>週2回</th><th>週3回</th><th>週4回</th></tr></thead>
+          <tbody>
+            <tr><td>STARTコース</td><td>7,150円</td><td>10,780円</td><td>—</td><td>—</td></tr>
+            <tr><td>BASICコース</td><td>9,900円</td><td>14,740円</td><td>19,140円</td><td>22,000円</td></tr>
+            <tr><td>START+BASICコース</td><td>—</td><td>13,750円</td><td>—</td><td>—</td></tr>
+            <tr><td>兄妹割引</td><td colspan="4" style="text-align:center">（人数−1）×1,100円引</td></tr>
+          </tbody>
+        </table>
+        <div class="table-note">※月会費はhacomono（クレジットカード決済）。毎月20日（土日祝は翌営業日）に翌月分を決済。<br>※記載の金額は全て税込表記となります。</div>
+      </div>
+
+      <div class="subsection-title">入会金・施設管理費・保険</div>
+      <ul class="list">
+        <li>入会金：3,300円（大利根校・カルチャーコースは無料）</li>
+        <li>施設管理費：毎年4月に1年分一括徴収（校舎により金額が異なります）</li>
+        <li>スポーツ安全保険：小人（中学生以下）800円 ／ 大人（高校生以上）2,000円 ／ 65歳以上1,200円</li>
+        <li>途中退会の場合、施設管理費・保険料の返金はありません</li>
+        <li>4月1日時点で在籍している場合（休会含む）は自動決済されます</li>
+      </ul>
+
+      <div class="subsection-title">紹介割引</div>
+      <ul class="list">
+        <li>1家族紹介：月会費20%OFFクーポン1枚</li>
+        <li>2家族紹介：月会費20%OFFクーポン2枚</li>
+        <li>3家族紹介：月会費20%OFFクーポン3枚</li>
+      </ul>
+      <div class="table-note" style="margin-top:4px; border-left:2px solid var(--border); padding-left:12px;">※割引希望月の前月<strong>10日まで</strong>にチケットをご提出ください。紹介割引月の兄妹割引は適用されません。</div>
+
+      <div class="subsection-title">未納について</div>
+      <p class="body">決済エラーが発生した場合、hacomonoにて5回のリトライを行います。全て決済エラーとなった場合は、<strong>必ず15日までに現金にてお支払いください。</strong></p>
+      <p class="body">未納が解消されない場合は、レッスン受講停止・イベント参加停止・各種特典停止となる場合があります。</p>
+
+      <div class="subsection-title">月の途中入会の場合</div>
+      <ul class="list">
+        <li>1・2週目入会 → 全額</li>
+        <li>3・4週目入会 → 半額（この場合、兄妹割引は適用されません）</li>
+      </ul>
+    </div>
+
+    <!-- 6. 休会・退会 -->
+    <div class="section" id="s6">
+      <div class="section-header"><div class="section-num">6</div><div class="section-title">休会・退会について</div></div>
+      <div class="subsection-title">受講レッスン変更</div>
+      <p class="body">受講するレッスンの変更は、毎月<strong>10日まで</strong>に「受講変更届」を書面でご提出ください。</p>
+
+      <div class="subsection-title">休会手続き</div>
+      <ul class="list">
+        <li>毎月<strong>10日まで</strong>に書面で申請 → 翌月から休会</li>
+        <li>休会期間：1ヶ月〜最長6ヶ月 ／ 休会費：月660円</li>
+        <li>休会期間終了後2ヶ月連絡がない場合は自動退会となります</li>
+        <li>休会中はSNS・LINEグループを一時退会していただきます</li>
+      </ul>
+
+      <div class="subsection-title">退会手続き</div>
+      <ul class="list">
+        <li>毎月<strong>10日まで</strong>に書面で申請 → 当月末退会</li>
+        <li>10日を過ぎた場合は翌月分の月会費が発生します</li>
+        <li>電話・メール・口頭での受付は一切行いません。手続きには印鑑が必要です</li>
+        <li>退会後に再入会される場合は入会金を半額（1年間有効）</li>
+        <li>3ヶ月間連絡がない場合は自動強制退会となります</li>
+      </ul>
+      <div class="card-warning">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <p>（例）4月10日に退会届 → 5月分会費は発生しません。<br>　　　4月11日に退会届 → 5月分会費が発生します。</p>
+      </div>
+
+      <div class="subsection-title">複数校舎の掛け持ちについて</div>
+      <div class="card-blue">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        <div class="card-blue-content">
+          <h4>所属校舎について</h4>
+          <p>複数の校舎を掛け持つ場合、管理の都合上いずれか1校を「所属校舎」として定めていただきます。以下の優先順位で所属校舎を決定します。</p>
+        </div>
+      </div>
+      <div class="card" style="padding:16px 20px;">
+        <div class="step-row">
+          <div class="step-num">①</div>
+          <div class="step-content">
+            <strong>受講レッスン数が多い校舎</strong>
+            <p>最も多くのレッスンを受講している校舎を所属校舎とします。</p>
+          </div>
+        </div>
+        <div class="step-row">
+          <div class="step-num">②</div>
+          <div class="step-content">
+            <strong>先にレッスンをスタートした校舎</strong>
+            <p>受講レッスン数が同数の場合は、先に入会・受講を開始した校舎を所属校舎とします。</p>
+          </div>
+        </div>
+        <div class="step-row" style="margin-bottom:0">
+          <div class="step-num">③</div>
+          <div class="step-content">
+            <strong>発表会に出演するレッスンがある校舎</strong>
+            <p>上記が同条件の場合は、発表会への出演レッスンがある校舎を所属校舎とします。</p>
+          </div>
+        </div>
+      </div>
+      <p class="body" style="font-size:13px; color:var(--text-sub);">※所属校舎は月会費・施設管理費の請求先、各種手続き・連絡の窓口となります。ご不明な場合はスタジオにご相談ください。</p>
+    </div>
+
+    <!-- 7. 発表会・イベント -->
+    <div class="section" id="s7">
+      <div class="section-header"><div class="section-num">7</div><div class="section-title">発表会・イベント・コンテストについて</div></div>
+      <ul class="list">
+        <li>地域のイベント・お祭りは全員参加を原則とします（コンテストはコンテストクラスのみ）</li>
+        <li>参加費・衣装代・チケットノルマ等はイベントごとに事前案内します</li>
+        <li>指導者による振付が行われた場合、「振付費」を徴収することがあります（振付開始前に必ず告知します）</li>
+        <li>引率費：1,210円（兄妹2人目以降605円）／ 複数日の場合は人数・場所を踏まえてスタジオが決定します</li>
+        <li>追加レッスン料：1回1,815円（兄妹2人目以降1,573円）</li>
+      </ul>
+    </div>
+
+    <!-- 8. 著作権・肖像権・SNS -->
+    <div class="section" id="s8">
+      <div class="section-header"><div class="section-num">8</div><div class="section-title">著作権・肖像権・SNS利用について</div></div>
+      <div class="subsection-title">振付・作品の著作権</div>
+      <p class="body">講師が制作した振付・構成・演出・映像作品の著作権は制作者に帰属します。無断転載・商用利用は禁止します。家庭内での練習利用は可能です。振付の動画撮影は必ず講師の許可を得てから行ってください。</p>
+      <div class="subsection-title">写真・動画・肖像権</div>
+      <p class="body">レッスンやイベントの様子をHP・SNS・パンフレット・広告等に使用する場合があります。掲載に配慮が必要な場合はご相談ください。DANCE STUDIO TRIGERとして活動中の肖像権はすべてスタジオ側に帰属します。</p>
+      <div class="subsection-title">SNS利用について</div>
+      <ul class="list">
+        <li>他会員・講師への誹謗中傷</li>
+        <li>他会員の個人情報の公開</li>
+        <li>無断撮影動画の投稿</li>
+        <li>コミュニティを乱す投稿</li>
+      </ul>
+      <p class="body" style="margin-top:8px;">上記の行為は禁止します。</p>
+    </div>
+
+    <!-- 9. 怪我・災害・送迎・保険 -->
+    <div class="section" id="s9">
+      <div class="section-header"><div class="section-num">9</div><div class="section-title">怪我・疾病・災害・送迎・保険について</div></div>
+      <div class="subsection-title">怪我・疾病</div>
+      <ul class="list">
+        <li>レッスン中の怪我は応急処置を行い、必要に応じ保護者へ連絡します</li>
+        <li>1st校はトリガー整骨院と併設のため、即座に治療対応が可能です</li>
+        <li>インフルエンザ等の感染症や医師による運動制限がある場合は事前にご相談ください</li>
+        <li>個人的な病気・怪我・自然災害・新型ウイルスによる欠席の振替・返金は行いません</li>
+      </ul>
+      <div class="subsection-title">災害・緊急時対応</div>
+      <p class="body">地震・火災・風水害等が発生した場合は安全確保を最優先とします。原則として振替レッスンは行いません。避難場所は<strong>各校舎のページ</strong>をご確認ください。</p>
+      <div class="subsection-title">送迎について</div>
+      <p class="body">駐車場のルールは校舎ごとに異なります。詳しくは<strong>各校舎のページ</strong>をご確認ください。いずれの校舎も近隣住民へのご配慮をお願いします。</p>
+      <div class="subsection-title">保険について</div>
+      <p class="body">スポーツ安全保険に加入します。補償期間は4月1日〜翌年3月31日。4月に自動継続更新。途中入会でも年間掛金が適用され、退会による返戻金はありません。</p>
+      <div class="subsection-title">会員特典</div>
+      <p class="body">全校会員の二親等（両親・兄弟姉妹・祖父母など）の方は、1st校併設のトリガー整骨院のコンディショニングメニューを<strong>10%割引</strong>でご利用いただけます。</p>
+    </div>
+
+    <!-- 10. 見学・体験 -->
+    <div class="section" id="s10">
+      <div class="section-header"><div class="section-num">10</div><div class="section-title">見学・体験レッスンについて</div></div>
+      <div class="card" style="padding:16px;">
+        <table class="fee-table">
+          <thead><tr><th>種別</th><th>コース</th><th>初回</th><th>2回目以降</th></tr></thead>
+          <tbody>
+            <tr><td rowspan="3">体験（非会員）</td><td>カルチャーコース</td><td>無料</td><td>2,200円</td></tr>
+            <tr><td>STARTコース</td><td>1,100円</td><td>1,100円</td></tr>
+            <tr><td>BASICコース・BREAK塾</td><td>1,100円</td><td>1,100円</td></tr>
+            <tr><td>体験（会員）</td><td>全コース</td><td>無料</td><td>1,100円</td></tr>
+          </tbody>
+        </table>
+        <div class="table-note">※会員の体験は3回目以降、継続して何度も受けることはできません。その場合は1回2,750円となります。</div>
+      </div>
+      <ul class="list">
+        <li>入会後の保護者によるレッスン見学は原則できません</li>
+        <li>レッスンへの集中を妨げる場合は見学を制限することがあります</li>
+      </ul>
+    </div>
+
+    <!-- 11. 禁止事項・利用停止 -->
+    <div class="section" id="s11">
+      <div class="section-header"><div class="section-num">11</div><div class="section-title">禁止事項・利用停止について</div></div>
+      <div class="tag-grid">
+        <span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>暴力・ハラスメント</span>
+        <span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>誹謗中傷</span>
+        <span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>宗教勧誘</span>
+        <span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>無断営業・勧誘</span>
+        <span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>備品の破損</span>
+        <span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>反社会的行為・暴力団</span>
+        <span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>他会員への迷惑行為</span>
+      </div>
+      <p class="body">重大な規約違反・ハラスメント・著しい未納・運営妨害・反社会的行為が認められる場合は、利用停止または退会をお願いする場合があります。判断は状況を総合的に考慮しスタジオが行います。これらが発覚した場合は即日強制退会とし、被害の状況によっては法的措置を取ります。</p>
+      <div class="card-warning">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <p>保護者同士の物品販売や営利目的の勧誘は原則禁止です。スタジオを通じての活動は許可する場合があります。必ず事前にスタジオの許可を得てください。</p>
+      </div>
+    </div>
+
+    <!-- 12. その他・ご意見・改定 -->
+    <div class="section" id="s12">
+      <div class="section-header"><div class="section-num">12</div><div class="section-title">その他・ご意見・ご相談・規約改定について</div></div>
+
+      <div class="subsection-title">芸事の場としてのご理解</div>
+      <p class="body">前提として、当スタジオは芸事を学ぶ場であることをご理解ください。ダンスは体を動かすだけでなく精神面も大きく影響してきます。スポーツとして捉えると違和感が出てくることもしばしばあります。芸事のため、非効率な部分も多々ありますがそこはご理解ください。</p>
+
+      <div class="subsection-title">文舞両道の徹底</div>
+      <p class="body">当スタジオは「文舞両道」をモットーにストリートダンスの地位向上に向け、勉学とダンス、そして礼儀作法と団体行動を徹底的に指導致します。「やるべきことをやってからやりたいことをやる」「しっかりとした挨拶ができる」「他人に迷惑をかけない」「ものを大切に扱う」「お友達と仲良くする」「決まり事を守る」などの一般的なマナー・モラルが備わっていないお子様に対しては、ダンスと並行にそれらも学んでもらいます。</p>
+      <p class="body">小さなルールを1つずつ守ることが、社会のルールを守ることへ繋がると考えています。そのため「厳しい」「ダンスには不必要」「ダンスが上手になってくれさえすればいい」とお考えの方は強制退会の対象となるとお考えください。</p>
+
+      <div class="subsection-title">レッスン中の集中について</div>
+      <p class="body">レッスンは子どもたちに集中力を学んでもらう大切な時間です。体験や振り付けのビデオ撮影などを除き、レッスン中における保護者のスタジオ立ち入りをお断りしております。休憩時間などを除きレッスン中に子どもたちに声をかけるのはお控えください。</p>
+
+      <div class="subsection-title">指導者と保護者の境界線</div>
+      <p class="body">上達のスピードは十人十色、多種多様です。保護者の方が「ここはこうやって」「手が違う」「なんでできないの！？」と熱くなってしまうのは理解できますが、実際に動くのは子どもたちであり、保護者からの意見は「できないくせに言わないで」と感じてしまうことがほとんどです。あくまで「指導者」と「保護者」の境界線を越えないようにお願い致します。</p>
+
+      <div class="subsection-title">スタジオ内のルール</div>
+      <ul class="list">
+        <li>見学中に小さなお子さんをスタジオ内で遊ばせる、待ち時間のためのゲーム等の持ち込みはご遠慮ください。スタジオはダンスを習う場所でなくてはなりません</li>
+        <li>見学中に備品を破損した場合は全額個人負担となります。判断はすべてスタジオが行います</li>
+        <li>スタジオ備品（マットや鏡など）をレッスン中の正当な使用方法以外で破損した場合は、クラス全員もしくは当事者個人で修繕費用を負担していただきます</li>
+        <li>レッスン終了後は近隣住民の迷惑になりますのでスタジオ付近での雑談・話し込みはご遠慮ください</li>
+        <li>保護者の方のタトゥー等はイベントなどで薄着になる場合は極力見えないように配慮をお願い致します</li>
+        <li>一般常識を超えた指導者への個人的な連絡・相談などはお控えください</li>
+        <li>コンテストやイベント出演に向けての保護者間・保護者−指導者間のトラブル等は、すべてスタジオ側の判断で処遇を決定します</li>
+        <li>多様性を受け入れ人種・国籍は一切問いません。ただし日本のルールや慣習に従っていただく必要があります。こちらの理解がないと判断された方は強制退会となります</li>
+      </ul>
+
+      <div class="subsection-title">ご意見・ご相談</div>
+      <p class="body">ご相談やご意見は歓迎しております。ただし、暴言・威圧的言動・長時間拘束・SNSでの一方的な批判など、スタッフの業務に支障を与える行為については対応をお断りする場合があります。</p>
+
+      <div class="subsection-title">規約改定について</div>
+      <p class="body">法令改正や運営上の必要に応じて規約を改定する場合があります。重要な変更は事前にNotion・LINE等で告知します。</p>
+
+      <div class="card-blue" style="margin-top:16px;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <div class="card-blue-content">
+          <h4>お問い合わせ</h4>
+          <p>ご不明点やご相談は、お気軽にお問い合わせください。スタジオスタッフが丁寧に対応いたします。</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center; padding: 32px 0; border-top: 1px solid var(--border); color: var(--text-sub); font-size: 12px;">
+      © DANCE STUDIO TRIGER　｜　Ver. 3.0　2025.4.1 施行
+    </div>
+  </div>
+</main>
+</div>
+
+<script>
+const navLinks = document.querySelectorAll('aside .nav-link');
+const sections = document.querySelectorAll('.section');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(l => l.classList.remove('active'));
+      const id = entry.target.id;
+      const active = document.querySelector(`aside a[href="#${id}"]`);
+      if (active) active.classList.add('active');
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
